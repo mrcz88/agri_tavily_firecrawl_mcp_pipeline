@@ -1,0 +1,374 @@
+version: "1.0.0"
+profile: cimatrice
+description: >
+  Termini web per la ricerca Tavily, decouplati dagli schema_id usati
+  in estrazione e consolidamento OpenAI.
+
+# Query di base (template: {entity} = "Marca Modello" quotato, {market_suffix} = " Italy" ecc.)
+baseline_queries:
+  - "{entity}{market_suffix} cimatrice scheda tecnica dati tecnici"
+  - "{entity}{market_suffix} prepotatrice brochure filetype:pdf"
+  - "{entity}{market_suffix} catalogo tecnico filetype:pdf"
+  - "{entity}{market_suffix} manuale uso filetype:pdf"
+  - '{entity} "dati tecnici" OR "fiche technique" OR "technical data"'
+  - "{entity}{market_suffix} barre verticali barre superiori coltelli"
+
+# Gruppi tematici: Tavily cerca con termini parlanti, non con path JSON
+query_groups:
+  - name: identita_prodotto
+    terms:
+      - scheda tecnica
+      - brochure prodotto
+      - caratteristiche tecniche
+    schema_ids:
+      - marca
+      - modello
+      - configurazione
+      - fonte_primaria
+
+  - name: organi_taglio
+    terms:
+      - lunghezza utile barre verticali
+      - numero coltelli per barra
+      - barre superiori topping
+      - organi di taglio
+    schema_ids:
+      - organi_taglio.verticali.numero_barre
+      - organi_taglio.verticali.lunghezze_utili_mm
+      - organi_taglio.verticali.coltelli_per_barra
+      - organi_taglio.superiori.numero_barre
+      - organi_taglio.superiori.lunghezze_utili_mm
+      - organi_taglio.superiori.coltelli_per_barra
+      - sistema_taglio
+
+  - name: lavoro_filari
+    terms:
+      - larghezza di lavoro
+      - interfilare
+      - semifilari filari
+      - schema di lavoro
+    schema_ids:
+      - schema_lavoro
+      - copertura_filari
+      - larghezza_lavoro_m.min
+      - larghezza_lavoro_m.max
+      - montaggio
+
+  - name: idraulica_comando
+    terms:
+      - portata idraulica
+      - pressione idraulica
+      - distributori idraulici
+      - mandata continua
+      - ritorno libero serbatoio
+    schema_ids:
+      - distributori_necessari
+      - connessioni_idrauliche_aggiuntive
+      - alimentazione
+      - comando
+      - idraulica.portata_l_min.min
+      - idraulica.portata_l_min.max
+      - idraulica.pressione_bar
+      - idraulica.circuiti_richiesti
+      - movimenti_disponibili
+      - regolazioni
+
+  - name: prestazioni_dotazioni
+    terms:
+      - potenza trattore richiesta
+      - peso macchina
+      - velocità di avanzamento
+      - optional sicurezza antiurto
+    schema_ids:
+      - velocita_massima_km_h
+      - potenza_trattore_min.cv
+      - potenza_trattore_min.kw
+      - peso_kg.min
+      - peso_kg.max
+      - sicurezza
+      - opzioni_note
+
+  - name: mercato_italiano
+    terms:
+      - sito italiano
+      - rivenditori italia
+      - disponibilità italia
+    schema_ids:
+      - presenza_mercato_italiano
+
+# Termini per singolo schema_id (usati in estrazione LLM come field_hints)
+fields:
+  marca:
+    search_terms:
+      - marca
+      - costruttore
+      - manufacturer
+      - brand
+    extract_hint: "Nome ufficiale del costruttore, non del distributore."
+
+  modello:
+    search_terms:
+      - modello
+      - denominazione commerciale
+      - gamma
+      - product name
+    extract_hint: "Nome commerciale completo del modello, senza tradurre."
+
+  configurazione:
+    search_terms:
+      - configurazione
+      - versione
+      - filari
+      - semifilari
+      - destra sinistra
+    extract_hint: "Configurazione specifica analizzata (filari, barre, versione)."
+
+  presenza_mercato_italiano:
+    search_terms:
+      - italia
+      - sito italiano
+      - rivenditori italia
+      - concessionari
+      - preventivo italia
+    extract_hint: "Evidenze di commercializzazione o supporto sul mercato italiano."
+
+  montaggio:
+    search_terms:
+      - montaggio
+      - aggancio
+      - anteriore posteriore
+      - sollevatore
+      - portattrezzi
+      - braccio multifunzione
+    extract_hint: "Posizione o modalità di montaggio sul trattore."
+
+  schema_lavoro:
+    search_terms:
+      - schema di lavoro
+      - disposizione barre
+      - filare semifilare
+      - layout di lavoro
+    extract_hint: "Disposizione fisica degli organi di taglio e parti di chioma lavorate."
+
+  sistema_taglio:
+    search_terms:
+      - sistema di taglio
+      - coltelli rotanti
+      - lame
+      - giri al minuto
+      - velocità rotazione coltelli
+    extract_hint: "Tecnologia di taglio; non ripetere numero barre/coltelli già in organi_taglio."
+
+  copertura_filari:
+    search_terms:
+      - copertura filari
+      - semifilari
+      - filare completo
+      - lati lavorati
+    extract_hint: "Quanti filari, semifilari o lati vengono lavorati contemporaneamente."
+
+  organi_taglio.verticali.numero_barre:
+    search_terms:
+      - numero barre verticali
+      - barre verticali
+      - barre di taglio verticali
+    extract_hint: "Conta le barre fisiche verticali, non i coltelli."
+
+  organi_taglio.verticali.lunghezze_utili_mm:
+    search_terms:
+      - lunghezza utile barre verticali
+      - lunghezza barra verticale
+      - lunghezza utile mm
+      - vertical bar length
+    extract_hint: "Lunghezze utili in mm, non la lunghezza totale se distinta."
+
+  organi_taglio.verticali.coltelli_per_barra:
+    search_terms:
+      - coltelli per barra verticale
+      - numero coltelli barra
+      - knives per bar
+    extract_hint: "Numero coltelli per barra verticale; mantieni ordine con le lunghezze."
+
+  organi_taglio.superiori.numero_barre:
+    search_terms:
+      - barre superiori
+      - topping bar
+      - numero barre superiori
+    extract_hint: "Numero barre superiori/orizzontali/inclinate."
+
+  organi_taglio.superiori.lunghezze_utili_mm:
+    search_terms:
+      - lunghezza utile barre superiori
+      - lunghezza barra superiore
+      - topping length
+    extract_hint: "Lunghezze utili barre superiori in mm."
+
+  organi_taglio.superiori.coltelli_per_barra:
+    search_terms:
+      - coltelli barre superiori
+      - coltelli topping
+    extract_hint: "Numero coltelli per barra superiore."
+
+  larghezza_lavoro_m.min:
+    search_terms:
+      - larghezza di lavoro
+      - interfilare minimo
+      - working width
+      - largeur de travail
+    extract_hint: "Larghezza di lavoro minima in metri, non ingombro trasporto."
+
+  larghezza_lavoro_m.max:
+    search_terms:
+      - larghezza di lavoro massima
+      - interfilare massimo
+      - max working width
+    extract_hint: "Larghezza di lavoro massima in metri."
+
+  larghezza_lavoro_m.note:
+    search_terms:
+      - telaio stretto largo
+      - versioni larghezza
+      - regolazione larghezza
+    extract_hint: "Note su telai o versioni con larghezze diverse."
+
+  regolazioni:
+    search_terms:
+      - regolazione manuale
+      - regolazione meccanica
+      - tiranti
+      - fori e perni
+      - registrazione manuale
+    extract_hint: "Solo regolazioni manuali/meccaniche, non movimenti idraulici."
+
+  movimenti_disponibili:
+    search_terms:
+      - movimento idraulico
+      - altezza idraulica
+      - allargamento idraulico
+      - inclinazione idraulica
+      - ripiegamento idraulico
+    extract_hint: "Solo movimenti idraulici/elettrici comandabili dall'operatore."
+
+  distributori_necessari:
+    search_terms:
+      - distributori idraulici
+      - distributore doppio effetto
+      - mandata continua
+      - posizione flottante
+    extract_hint: "Numero e tipo distributori richiesti al trattore."
+
+  connessioni_idrauliche_aggiuntive:
+    search_terms:
+      - ritorno libero
+      - drenaggio
+      - power beyond
+      - load sensing
+      - scarico serbatoio
+    extract_hint: "Connessioni oltre ai distributori standard."
+
+  alimentazione:
+    search_terms:
+      - alimentazione idraulica
+      - mandata continua
+      - impianto idraulico trattore
+      - centrale idraulica presa di forza
+    extract_hint: "Origine e modalità di fornitura energia alla macchina."
+
+  comando:
+    search_terms:
+      - comando idraulico
+      - joystick
+      - blocco elettro-idraulico
+      - selettore leve
+      - easy touch
+    extract_hint: "Interfaccia usata dall'operatore per azionare la macchina."
+
+  idraulica.portata_l_min.min:
+    search_terms:
+      - portata idraulica minima
+      - portata olio minima
+      - caudal hidráulico
+      - hydraulic flow
+    extract_hint: "Portata minima richiesta in litri/minuto."
+
+  idraulica.portata_l_min.max:
+    search_terms:
+      - portata idraulica massima
+      - portata olio massima
+    extract_hint: "Portata massima in litri/minuto se dichiarata."
+
+  idraulica.pressione_bar:
+    search_terms:
+      - pressione idraulica
+      - pressione bar
+      - working pressure
+    extract_hint: "Pressione richiesta o nominale in bar."
+
+  idraulica.circuiti_richiesti:
+    search_terms:
+      - circuiti idraulici
+      - circuito continuo
+      - circuito doppio effetto
+    extract_hint: "Organizzazione funzionale dei circuiti idraulici."
+
+  velocita_massima_km_h:
+    search_terms:
+      - velocità di avanzamento
+      - velocità di lavoro
+      - working speed
+    extract_hint: "Velocità massima di avanzamento in lavoro, non trasporto."
+
+  potenza_trattore_min.cv:
+    search_terms:
+      - potenza trattore
+      - CV richiesti
+      - horsepower required
+    extract_hint: "Potenza minima trattore in CV."
+
+  potenza_trattore_min.kw:
+    search_terms:
+      - potenza trattore kW
+      - kilowatt richiesti
+    extract_hint: "Potenza minima trattore in kW."
+
+  peso_kg.min:
+    search_terms:
+      - peso macchina
+      - peso minimo
+      - operating weight
+    extract_hint: "Peso minimo configurazione in kg."
+
+  peso_kg.max:
+    search_terms:
+      - peso massimo
+      - peso macchina massimo
+    extract_hint: "Peso massimo configurazione in kg."
+
+  peso_kg.note:
+    search_terms:
+      - peso variabile optional
+      - peso configurazione
+    extract_hint: "Note su variazione peso per optional o versioni."
+
+  sicurezza:
+    search_terms:
+      - sicurezza antiurto
+      - sistema antiurto
+      - protezioni taglio
+      - arresto emergenza
+    extract_hint: "Dispositivi e funzioni di sicurezza, non movimenti operativi."
+
+  opzioni_note:
+    search_terms:
+      - optional
+      - accessori
+      - kit
+      - versioni disponibili
+    extract_hint: "Optional e varianti non rappresentabili nei campi specifici."
+
+  fonte_primaria:
+    search_terms:
+      - pagina prodotto ufficiale
+      - scheda tecnica ufficiale
+      - brochure ufficiale
+    extract_hint: "URL della fonte ufficiale principale usata."

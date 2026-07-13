@@ -1,0 +1,46 @@
+{
+  "gruppo": "connessioni_idrauliche_aggiuntive",
+  "versione": "1.0.0",
+  "voci": [
+    {
+      "codice": "ritorno_libero_serbatoio",
+      "etichetta": "ritorno libero al serbatoio",
+      "sinonimi": ["ritorno libero", "free return to tank"]
+    },
+    {
+      "codice": "linea_drenaggio",
+      "etichetta": "linea di drenaggio",
+      "sinonimi": ["drenaggio"]
+    },
+    {
+      "codice": "scarico_diretto_serbatoio",
+      "etichetta": "scarico diretto al serbatoio",
+      "sinonimi": []
+    },
+    {
+      "codice": "linea_pressione_power_beyond",
+      "etichetta": "linea di pressione Power Beyond",
+      "sinonimi": ["power beyond pressione"]
+    },
+    {
+      "codice": "linea_ritorno_power_beyond",
+      "etichetta": "linea di ritorno Power Beyond",
+      "sinonimi": ["power beyond ritorno"]
+    },
+    {
+      "codice": "linea_segnale_load_sensing",
+      "etichetta": "linea di segnale Load Sensing",
+      "sinonimi": ["load sensing", "linea load sensing"]
+    },
+    {
+      "codice": "raccordo_bassa_contropressione",
+      "etichetta": "raccordo a bassa contropressione",
+      "sinonimi": []
+    },
+    {
+      "codice": "altro",
+      "etichetta": "altro",
+      "sinonimi": []
+    }
+  ]
+}

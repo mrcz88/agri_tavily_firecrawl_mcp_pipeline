@@ -1,0 +1,46 @@
+{
+  "gruppo": "regolazioni",
+  "versione": "1.0.0",
+  "voci": [
+    {
+      "codice": "altezza_manuale_barre_superiori",
+      "etichetta": "altezza manuale delle barre superiori",
+      "sinonimi": ["regolazione manuale altezza barre superiori"]
+    },
+    {
+      "codice": "inclinazione_manuale_barre",
+      "etichetta": "inclinazione manuale delle barre",
+      "sinonimi": ["inclinazione meccanica delle barre verticali"]
+    },
+    {
+      "codice": "registrazione_meccanica_distanza",
+      "etichetta": "registrazione meccanica della distanza",
+      "sinonimi": []
+    },
+    {
+      "codice": "regolazione_mediante_tiranti",
+      "etichetta": "regolazione mediante tiranti",
+      "sinonimi": []
+    },
+    {
+      "codice": "regolazione_mediante_fori_perni",
+      "etichetta": "regolazione mediante fori e perni",
+      "sinonimi": ["regolazione a fori e perni"]
+    },
+    {
+      "codice": "regolazione_mediante_vite",
+      "etichetta": "regolazione mediante vite",
+      "sinonimi": []
+    },
+    {
+      "codice": "posizione_manuale_tastatori",
+      "etichetta": "posizione manuale dei tastatori",
+      "sinonimi": []
+    },
+    {
+      "codice": "altro",
+      "etichetta": "altro",
+      "sinonimi": []
+    }
+  ]
+}

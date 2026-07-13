@@ -1,0 +1,78 @@
+profile: cimatrice
+schema: scheda-tecnica-v1
+description: >
+  Profilo di ricerca ed estrazione per cimatrici, prepotatrici e macchine
+  per la gestione della vegetazione nei vigneti.
+
+search:
+  search_terms_ref: schemas/search-terms/cimatrice.yaml
+  extra_terms:
+    - cimatrice
+    - prepotatrice
+    - barre verticali
+    - barre superiori
+    - scheda tecnica
+    - dati tecnici
+    - brochure filetype:pdf
+    - catalogo filetype:pdf
+  avoid_terms:
+    - homologation
+    - engine power
+    - maximum torque
+    - wheelbase
+  max_queries: 16
+
+extraction:
+  requested_paths:
+    - marca
+    - modello
+    - configurazione
+    - presenza_mercato_italiano
+    - montaggio
+    - schema_lavoro
+    - sistema_taglio
+    - copertura_filari
+    - organi_taglio.verticali.numero_barre
+    - organi_taglio.verticali.lunghezze_utili_mm
+    - organi_taglio.verticali.coltelli_per_barra
+    - organi_taglio.superiori.numero_barre
+    - organi_taglio.superiori.lunghezze_utili_mm
+    - organi_taglio.superiori.coltelli_per_barra
+    - larghezza_lavoro_m.min
+    - larghezza_lavoro_m.max
+    - larghezza_lavoro_m.note
+    - regolazioni
+    - movimenti_disponibili
+    - distributori_necessari
+    - connessioni_idrauliche_aggiuntive
+    - alimentazione
+    - comando
+    - idraulica.portata_l_min.min
+    - idraulica.portata_l_min.max
+    - idraulica.pressione_bar
+    - idraulica.circuiti_richiesti
+    - velocita_massima_km_h
+    - potenza_trattore_min.cv
+    - potenza_trattore_min.kw
+    - peso_kg.min
+    - peso_kg.max
+    - peso_kg.note
+    - sicurezza
+    - opzioni_note
+    - fonte_primaria
+
+consolidation:
+  system_prompt_ref: prompts/consolidate-cimatrice.md
+  output_schema: scheda-tecnica-v1
+
+publish_gate:
+  min_confidence: 0.75
+  block_on_conflict: true
+  require_official_source_for:
+    - marca
+    - modello
+    - fonte_primaria
+
+transform:
+  vocabulary_dir: schemas/vocabularies
+  envelope_schema: scheda-tecnica-envelope-v1

@@ -1,0 +1,74 @@
+{
+  "gruppo": "movimenti_disponibili",
+  "versione": "1.0.0",
+  "voci": [
+    {
+      "codice": "altezza_idraulica_destra",
+      "etichetta": "altezza idraulica destra",
+      "sinonimi": ["altezza idr. destra", "sollevamento idraulico lato destro"]
+    },
+    {
+      "codice": "altezza_idraulica_sinistra",
+      "etichetta": "altezza idraulica sinistra",
+      "sinonimi": ["altezza idr. sinistra", "sollevamento idraulico lato sinistro"]
+    },
+    {
+      "codice": "altezza_idraulica_simultanea_destra_sinistra",
+      "etichetta": "altezza idraulica simultanea destra e sinistra",
+      "sinonimi": [
+        "altezza idraulica simultanea",
+        "sollevamento idraulico simultaneo destra e sinistra"
+      ]
+    },
+    {
+      "codice": "allargamento_idraulico",
+      "etichetta": "allargamento idraulico",
+      "sinonimi": ["apertura idraulica larghezza", "regolazione idraulica larghezza"]
+    },
+    {
+      "codice": "restringimento_idraulico",
+      "etichetta": "restringimento idraulico",
+      "sinonimi": []
+    },
+    {
+      "codice": "spostamento_laterale_idraulico",
+      "etichetta": "spostamento laterale idraulico",
+      "sinonimi": ["traslazione laterale idraulica"]
+    },
+    {
+      "codice": "inclinazione_idraulica",
+      "etichetta": "inclinazione idraulica",
+      "sinonimi": ["regolazione idraulica inclinazione"]
+    },
+    {
+      "codice": "apertura_idraulica",
+      "etichetta": "apertura idraulica",
+      "sinonimi": []
+    },
+    {
+      "codice": "chiusura_idraulica",
+      "etichetta": "chiusura idraulica",
+      "sinonimi": []
+    },
+    {
+      "codice": "sollevamento_indipendente_testate",
+      "etichetta": "sollevamento indipendente delle testate",
+      "sinonimi": ["sollevamento indipendente testate"]
+    },
+    {
+      "codice": "rotazione_idraulica",
+      "etichetta": "rotazione idraulica",
+      "sinonimi": []
+    },
+    {
+      "codice": "ripiegamento_idraulico_trasporto",
+      "etichetta": "ripiegamento idraulico per il trasporto",
+      "sinonimi": ["ripiegamento idraulico", "chiusura idraulica per trasporto"]
+    },
+    {
+      "codice": "altro",
+      "etichetta": "altro",
+      "sinonimi": []
+    }
+  ]
+}

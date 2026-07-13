@@ -1,0 +1,56 @@
+{
+  "gruppo": "sicurezza",
+  "versione": "1.0.0",
+  "voci": [
+    {
+      "codice": "sistema_antiurto",
+      "etichetta": "sistema antiurto",
+      "sinonimi": ["antiurto"]
+    },
+    {
+      "codice": "rientro_automatico_antiurto",
+      "etichetta": "rientro automatico antiurto",
+      "sinonimi": ["rientro antiurto automatico"]
+    },
+    {
+      "codice": "sgancio_sicurezza",
+      "etichetta": "sgancio di sicurezza",
+      "sinonimi": []
+    },
+    {
+      "codice": "inclinazione_antiostacolo",
+      "etichetta": "inclinazione antiostacolo",
+      "sinonimi": ["sicurezza antiostacolo", "inclinazione e sicurezza antiurto"]
+    },
+    {
+      "codice": "protezioni_organi_taglio",
+      "etichetta": "protezioni degli organi di taglio",
+      "sinonimi": ["protezioni coltelli"]
+    },
+    {
+      "codice": "arresto_emergenza",
+      "etichetta": "arresto di emergenza",
+      "sinonimi": ["stop di emergenza"]
+    },
+    {
+      "codice": "valvole_blocco",
+      "etichetta": "valvole di blocco",
+      "sinonimi": []
+    },
+    {
+      "codice": "sensori_contatto",
+      "etichetta": "sensori di contatto",
+      "sinonimi": []
+    },
+    {
+      "codice": "protezione_sovraccarico",
+      "etichetta": "protezione da sovraccarico",
+      "sinonimi": []
+    },
+    {
+      "codice": "altro",
+      "etichetta": "altro",
+      "sinonimi": []
+    }
+  ]
+}

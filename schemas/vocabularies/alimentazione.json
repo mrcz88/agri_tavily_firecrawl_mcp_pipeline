@@ -1,0 +1,49 @@
+{
+  "gruppo": "alimentazione",
+  "versione": "1.0.0",
+  "voci": [
+    {
+      "codice": "mandata_continua_impianto_idraulico_trattore",
+      "etichetta": "mandata continua dall'impianto idraulico del trattore",
+      "sinonimi": [
+        "mandata continua idraulica trattore",
+        "flusso continuo impianto idraulico trattore"
+      ]
+    },
+    {
+      "codice": "impianto_idraulico_trattore",
+      "etichetta": "impianto idraulico del trattore",
+      "sinonimi": ["idraulica del trattore", "impianto idraulico trattore"]
+    },
+    {
+      "codice": "centrale_idraulica_indipendente_presa_forza",
+      "etichetta": "centrale idraulica indipendente azionata dalla presa di forza",
+      "sinonimi": ["centrale idraulica da PTO", "centralina da presa di forza"]
+    },
+    {
+      "codice": "centrale_idraulica_serbatoio_esterno",
+      "etichetta": "centrale idraulica con serbatoio olio esterno",
+      "sinonimi": ["serbatoio olio esterno"]
+    },
+    {
+      "codice": "impianto_power_beyond_trattore",
+      "etichetta": "impianto Power Beyond del trattore",
+      "sinonimi": ["power beyond"]
+    },
+    {
+      "codice": "impianto_load_sensing_trattore",
+      "etichetta": "impianto Load Sensing del trattore",
+      "sinonimi": ["load sensing trattore"]
+    },
+    {
+      "codice": "impianto_power_beyond_load_sensing",
+      "etichetta": "impianto Power Beyond con linea Load Sensing",
+      "sinonimi": ["power beyond con load sensing"]
+    },
+    {
+      "codice": "altro",
+      "etichetta": "altro",
+      "sinonimi": []
+    }
+  ]
+}

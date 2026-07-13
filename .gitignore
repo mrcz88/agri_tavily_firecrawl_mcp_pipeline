@@ -1,0 +1,104 @@
+# =============================================================================
+# agri_web_pipeline — .gitignore
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Segreti e configurazione locale
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+keys
+*.key
+*.pem
+
+# -----------------------------------------------------------------------------
+# Output della pipeline (rigenerabili ad ogni run)
+# -----------------------------------------------------------------------------
+.cache/
+artifacts/
+results/
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Ambienti virtuali
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging / distribuzione
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# Test e qualità del codice
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# pyenv / version manager
+.python-version
+
+# -----------------------------------------------------------------------------
+# Database locale (se usi SQLite per sviluppo)
+# -----------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+
+# -----------------------------------------------------------------------------
+# Log e file temporanei
+# -----------------------------------------------------------------------------
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.swp
+*~
+
+# -----------------------------------------------------------------------------
+# Editor e IDE
+# -----------------------------------------------------------------------------
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# -----------------------------------------------------------------------------
+# Sistema operativo
+# -----------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -----------------------------------------------------------------------------
+# Documenti scaricati / PDF di test (opzionale: decommenta se non vanno in repo)
+# -----------------------------------------------------------------------------
+# downloads/
+# *.pdf

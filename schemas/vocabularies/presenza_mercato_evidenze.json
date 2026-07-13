@@ -1,0 +1,41 @@
+{
+  "gruppo": "presenza_mercato_evidenze",
+  "versione": "1.0.0",
+  "voci": [
+    {
+      "codice": "pagina_prodotto_italiana",
+      "etichetta": "pagina prodotto ufficiale italiana",
+      "sinonimi": ["sito it-it", "pagina italiana", "localizzazione italia"]
+    },
+    {
+      "codice": "catalogo_italiano",
+      "etichetta": "catalogo italiano",
+      "sinonimi": ["brochure italiana"]
+    },
+    {
+      "codice": "listino_italiano",
+      "etichetta": "listino italiano",
+      "sinonimi": []
+    },
+    {
+      "codice": "richiesta_preventivo_italia",
+      "etichetta": "richiesta preventivo disponibile dall'Italia",
+      "sinonimi": ["preventivo italia"]
+    },
+    {
+      "codice": "rete_rivenditori_ufficiale",
+      "etichetta": "rete ufficiale di concessionari o rivenditori",
+      "sinonimi": ["concessionari italia", "rivenditori ufficiali"]
+    },
+    {
+      "codice": "distributore_italiano",
+      "etichetta": "distributore italiano indicato dal costruttore",
+      "sinonimi": []
+    },
+    {
+      "codice": "assistenza_contatti_italiani",
+      "etichetta": "assistenza e contatti commerciali italiani",
+      "sinonimi": ["supporto italia"]
+    }
+  ]
+}

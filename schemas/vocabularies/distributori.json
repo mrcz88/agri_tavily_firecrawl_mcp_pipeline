@@ -1,0 +1,34 @@
+{
+  "gruppo": "distributori_necessari",
+  "versione": "1.0.0",
+  "voci": [
+    {
+      "codice": "1_distributore_doppio_effetto",
+      "etichetta": "1 distributore a doppio effetto",
+      "sinonimi": ["un distributore a doppio effetto", "1 distr. a doppio effetto"]
+    },
+    {
+      "codice": "2_distributori_doppio_effetto",
+      "etichetta": "2 distributori a doppio effetto",
+      "sinonimi": ["due distributori a doppio effetto"]
+    },
+    {
+      "codice": "1_distributore_mandata_continua",
+      "etichetta": "1 distributore utilizzabile in mandata continua",
+      "sinonimi": [
+        "1 distributore in mandata continua",
+        "distributore mandata continua"
+      ]
+    },
+    {
+      "codice": "1_distributore_doppio_effetto_posizione_flottante",
+      "etichetta": "1 distributore a doppio effetto con posizione flottante",
+      "sinonimi": ["distributore a doppio effetto con flottante"]
+    },
+    {
+      "codice": "altro",
+      "etichetta": "altro",
+      "sinonimi": []
+    }
+  ]
+}

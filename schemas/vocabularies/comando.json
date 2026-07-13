@@ -1,0 +1,36 @@
+{
+  "gruppo": "comando",
+  "versione": "1.0.0",
+  "voci": [
+    {
+      "codice": "distributori_idraulici_trattore",
+      "etichetta": "distributori idraulici del trattore",
+      "sinonimi": ["comando da distributori trattore"]
+    },
+    {
+      "codice": "blocco_elettro_idraulico_joystick",
+      "etichetta": "blocco elettro-idraulico con joystick",
+      "sinonimi": ["joystick elettro-idraulico"]
+    },
+    {
+      "codice": "blocco_elettro_idraulico_selettore_leve",
+      "etichetta": "blocco elettro-idraulico con selettore a leve",
+      "sinonimi": ["elettro-idraulico a leve"]
+    },
+    {
+      "codice": "blocco_idraulico_leve_muletto",
+      "etichetta": "blocco idraulico con leve, tipo muletto",
+      "sinonimi": ["leve tipo muletto"]
+    },
+    {
+      "codice": "selettore_elettrico_leve_distributori_trattore",
+      "etichetta": "selettore elettrico a leve abbinato ai distributori idraulici del trattore",
+      "sinonimi": ["selettore elettrico con distributori trattore"]
+    },
+    {
+      "codice": "altro",
+      "etichetta": "altro",
+      "sinonimi": []
+    }
+  ]
+}

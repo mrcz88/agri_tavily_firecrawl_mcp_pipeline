@@ -1,0 +1,61 @@
+{
+  "gruppo": "montaggio",
+  "versione": "1.0.0",
+  "voci": [
+    {
+      "codice": "anteriore",
+      "etichetta": "anteriore",
+      "sinonimi": ["frontale", "montaggio anteriore"]
+    },
+    {
+      "codice": "posteriore",
+      "etichetta": "posteriore",
+      "sinonimi": ["montaggio posteriore"]
+    },
+    {
+      "codice": "laterale",
+      "etichetta": "laterale",
+      "sinonimi": []
+    },
+    {
+      "codice": "ventrale",
+      "etichetta": "ventrale",
+      "sinonimi": []
+    },
+    {
+      "codice": "su_sollevatore_anteriore",
+      "etichetta": "su sollevatore anteriore",
+      "sinonimi": ["sollevatore anteriore", "braccio sollevatore anteriore"]
+    },
+    {
+      "codice": "su_sollevatore_posteriore",
+      "etichetta": "su sollevatore posteriore",
+      "sinonimi": ["sollevatore posteriore", "braccio sollevatore posteriore"]
+    },
+    {
+      "codice": "su_telaio_portattrezzi",
+      "etichetta": "su telaio portattrezzi",
+      "sinonimi": ["telaio portattrezzi", "portattrezzi"]
+    },
+    {
+      "codice": "combinato_anteriore_posteriore",
+      "etichetta": "combinato anteriore/posteriore",
+      "sinonimi": ["anteriore/posteriore", "combinato anteriore posteriore"]
+    },
+    {
+      "codice": "trainato",
+      "etichetta": "trainato",
+      "sinonimi": ["rimorchiato"]
+    },
+    {
+      "codice": "semovente",
+      "etichetta": "semovente",
+      "sinonimi": ["autopropulso", "self-propelled"]
+    },
+    {
+      "codice": "altro",
+      "etichetta": "altro",
+      "sinonimi": []
+    }
+  ]
+}

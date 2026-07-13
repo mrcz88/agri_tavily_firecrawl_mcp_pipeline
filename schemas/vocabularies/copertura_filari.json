@@ -1,0 +1,26 @@
+{
+  "gruppo": "copertura_filari",
+  "versione": "1.0.0",
+  "voci": [
+    {
+      "codice": "2_semifilari",
+      "etichetta": "2 semifilari",
+      "sinonimi": ["due semifilari", "2 x 1/2 filare", "2 x ½ filari"]
+    },
+    {
+      "codice": "1_filare_completo",
+      "etichetta": "1 filare completo",
+      "sinonimi": ["un filare completo", "filare intero"]
+    },
+    {
+      "codice": "1_lato_filare",
+      "etichetta": "1 lato del filare",
+      "sinonimi": ["un solo lato del filare", "singolo lato"]
+    },
+    {
+      "codice": "altro",
+      "etichetta": "altro",
+      "sinonimi": []
+    }
+  ]
+}

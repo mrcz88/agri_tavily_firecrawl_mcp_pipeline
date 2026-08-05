@@ -2,6 +2,8 @@
 
 Pipeline agentica che usa OpenAI Responses API con server MCP remoti Tavily e Firecrawl per raccogliere evidenze dal web e produrre una `SchedaTecnicaEnvelope` conforme a `schemas/scheda-tecnica-v1.json`.
 
+Documentazione architetturale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Installazione
 
 ```bash

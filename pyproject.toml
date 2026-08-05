@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tavily-firecrawl-mcp-pipeline"
+version = "1.0.0"
+description = "Pipeline MCP Tavily + Firecrawl → OpenAI → SchedaTecnicaEnvelope"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=2.0.0",
+    "pydantic>=2.8.0",
+    "python-dotenv>=1.0.1",
+    "pyyaml>=6.0.0",
+]
+
+[project.scripts]
+run_research = "run_research:main"
+
+[tool.setuptools]
+py-modules = ["run_research"]
+packages = ["pipeline", "models"]
